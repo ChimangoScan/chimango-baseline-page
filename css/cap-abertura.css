@@ -1,0 +1,62 @@
+/* Opening figure, the city of repositories. Engraved look: double frame, hairline rules, hatching. */
+figure[data-cap="abertura"] { min-width: 0; }
+.ab {
+  position: relative; padding: clamp(12px, 1.6vw, 24px) clamp(12px, 1.8vw, 28px) clamp(12px, 1.4vw, 20px);
+  border: 1px solid var(--nanquim); outline: 1px solid var(--regua); outline-offset: -7px;
+  background: rgba(255, 252, 244, 0.36);
+}
+.ab-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 0.55em; min-height: 2.1em; }
+.ab-fichas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35em 1.3em; font-size: 0.86em; }
+.ab-ficha { display: inline-flex; align-items: center; gap: 0.45em; color: var(--nanquim); opacity: 0; transform: translateY(4px); transition: opacity 0.5s, transform 0.5s; }
+.ab-ico { flex: none; display: block; }
+.ab-on-ranked .ab-f-ranked, .ab-on-random .ab-f-random, .ab-on-red .ab-f-red, .ab-on-red .ab-f-clean { opacity: 1; transform: none; }
+.ab-replay {
+  flex: none; display: inline-flex; align-items: center; gap: 0.4em;
+  font: inherit; font-size: 0.74em; line-height: 1; padding: 0.45em 0.8em;
+  background: var(--papel); border: 1px solid var(--regua); color: var(--sepia); border-radius: 3px; cursor: pointer;
+}
+.ab-replay:hover { color: var(--nanquim); border-color: var(--nanquim); }
+
+.ab-quadro { position: relative; border: 1px solid var(--regua); background: linear-gradient(180deg, rgba(246, 245, 238, 0.2), rgba(18, 84, 90, 0.035)); overflow: hidden; }
+.ab-tela { display: block; width: 100%; touch-action: pan-y; }
+.ab-dica {
+  position: absolute; z-index: 3; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap;
+  padding: 0.25em 0.6em; font-size: 0.74em; line-height: 1.3; background: var(--papel); color: var(--nanquim);
+  border: 1px solid var(--nanquim); opacity: 0; transition: opacity 0.15s;
+}
+.ab-dica.on { opacity: 1; }
+
+.ab-legenda { margin: 0.7em 0 0; min-height: 2.9em; text-align: center; font-style: italic; font-size: 1.02em; color: var(--nanquim); display: flex; align-items: center; justify-content: center; }
+.ab-legenda span { display: block; max-width: 46em; }
+.ab-legenda span.entra { animation: ab-entra 0.5s ease both; }
+@keyframes ab-entra { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+.ab-med { margin: 0.5em auto 0; max-width: 980px; padding-top: 0.6em; border-top: 1px solid var(--regua); }
+.ab-linha { opacity: 0.3; transition: opacity 0.6s; }
+.ab-on-ranked .ab-m-ranked, .ab-on-random .ab-m-random { opacity: 1; }
+.ab-med-sub { margin: 0 0 0.35em; font-size: 0.8em; font-variant: small-caps; letter-spacing: 0.1em; color: var(--sepia); }
+.ab-linha { display: grid; grid-template-columns: 1.6em minmax(11em, 15em) minmax(0, 1fr) 4.4em; align-items: center; gap: 0.7em; margin: 0.28em 0; }
+.ab-m-ic { display: inline-flex; justify-content: center; }
+.ab-m-rot { display: grid; line-height: 1.15; }
+.ab-m-rot b { font-weight: 600; font-size: 1.02em; }
+.ab-m-rot small { font-size: 0.74em; color: var(--sepia); font-variant-numeric: lining-nums; }
+.ab-pista { display: block; height: 18px; border: 1px solid var(--nanquim); background: var(--papel); }
+.ab-pista i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(115deg, var(--vermelho) 0 1.8px, rgba(176, 38, 43, 0.12) 1.8px 5px); border-right: 1px solid var(--vermelho); }
+.ab-val { font-size: 1.55em; font-weight: 600; text-align: right; font-variant-numeric: lining-nums tabular-nums; color: var(--vermelho); line-height: 1; }
+
+.ab-esquema { margin: 0.7em 0 0; font-size: 0.74em; font-style: italic; color: var(--sepia); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; }
+.ab-selo { font-style: normal; font-variant: small-caps; letter-spacing: 0.1em; border: 1px solid var(--regua); padding: 0 0.4em; }
+
+.ab-replay:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
+
+@media (max-width: 700px) {
+  .ab-linha { grid-template-columns: 1.4em minmax(0, 1fr) 3.6em; row-gap: 0.15em; }
+  .ab-linha .ab-pista { grid-column: 1 / -1; grid-row: 2; }
+  .ab-val { grid-column: 3; grid-row: 1; font-size: 1.35em; }
+  .ab-legenda { min-height: 4.3em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-ficha { opacity: 1; transform: none; transition: none; }
+  .ab-linha { opacity: 1; transition: none; }
+  .ab-legenda span.entra { animation: none; }
+}

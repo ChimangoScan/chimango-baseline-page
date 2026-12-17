@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card (1200x630), rendered into og.png</title>
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 520px 1fr; }
+  .cartao-texto { padding: 46px 0 36px 56px; display: flex; flex-direction: column; justify-content: center; gap: 12px; position: relative; z-index: 2; }
+  .cartao-texto .sobretitulo { margin: 0; text-align: left; }
+  .cartao-texto h1 { font-size: 39px; text-align: left; margin: 0; max-width: none; line-height: 1.1; }
+  .cartao-texto .lema { margin: 0; text-align: left; font-size: 20px; line-height: 1.3; }
+  .cartao-texto .lema::before, .cartao-texto .lema::after { display: none; }
+  .cartao-taxas { display: flex; gap: 26px; margin: 2px 0 0; }
+  .cartao-taxas p { margin: 0; display: grid; line-height: 1.05; }
+  .cartao-taxas b { font-size: 40px; font-weight: 600; font-variant-numeric: lining-nums; color: var(--vermelho); }
+  .cartao-taxas span { font-size: 15px; font-style: italic; color: var(--sepia); }
+  .cartao-autores { margin: 4px 0 0; font-size: 18px; color: var(--sepia); }
+  .cartao-marca { display: flex; align-items: center; gap: 10px; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 6px; }
+  .moldura { position: absolute; inset: 14px; border: 1px solid var(--regua); outline: 1px solid var(--regua); outline-offset: -6px; pointer-events: none; z-index: 3; }
+  .palco-og { position: relative; overflow: hidden; }
+  /* the opening figure, with only its city showing, drawn wider than the card and cropped */
+  .palco-og figure { position: absolute; left: -250px; top: 168px; width: 960px; margin: 0; }
+  .palco-og { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 90px); mask-image: linear-gradient(to right, transparent 0, #000 90px); }
+  .palco-og .ab { padding: 0; border: 0; outline: 0; background: none; }
+  .palco-og .ab-topo, .palco-og .ab-legenda, .palco-og .ab-med, .palco-og .ab-esquema, .palco-og figcaption { display: none; }
+  .palco-og .ab-quadro { border: 0; background: none; }
+</style>
+</head>
+<body>
+<div class="moldura"></div>
+<div class="cartao-texto">
+  <p class="sobretitulo">SBSeg 2026</p>
+  <h1>A Uniform Random-Sample Security Measurement of Docker&nbsp;Hub Images</h1>
+  <p class="lema">Picked at random, a Docker Hub image is as vulnerable as the highest-exposure ones.</p>
+  <div class="cartao-taxas">
+    <p><b>94.4%</b><span>random images</span></p>
+    <p><b>93.4%</b><span>exposure-ranked images</span></p>
+  </div>
+  <p class="cartao-autores">Cristhian Kapelinski, Diego Kreutz</p>
+  <p class="cartao-marca"><img src="assets/logos/marca.png" alt="" width="30" height="30"> ChimangoScan</p>
+</div>
+<div class="palco-og">
+  <figure id="cidade"></figure>
+</div>
+<script src="js/fatos.js"></script>
+<script src="js/icones.js"></script>
+<script type="module">
+  import { iniciar } from './js/cap-abertura.js';
+  const site = {
+    lingua: 'en', locale: () => 'en-US', reduzido: true, fatos: window.FATOS,
+    fmt: (n, c = 0) => new Intl.NumberFormat('en-US', { minimumFractionDigits: c, maximumFractionDigits: c }).format(n),
+    icone: (id, t) => window.ICONE(id, t),
+    aoTrocarLingua: () => {},
+    css: (nome) => new Promise((ok) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `css/${nome}.css`; l.onload = ok; l.onerror = ok; document.head.appendChild(l); }),
+  };
+  iniciar(document.getElementById('cidade'), site);
+</script>
+</body>
+</html>
