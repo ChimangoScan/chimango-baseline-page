@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.404
+A Uniform Random-Sample Security Measurement of Docker Hub Images
+
+00:00:05.408 --> 00:00:09.182
+An image drawn at random is as vulnerable as the highest-exposure ones,
+
+00:00:09.182 --> 00:00:14.482
+94.4% with a critical vulnerability against 93.4%.
+
+00:00:15.246 --> 00:00:19.307
+Every one of the 12.7 million repositories had the same chance.
+
+00:00:19.412 --> 00:00:23.521
+We scanned 2,879 images, with six scanners.
+
+00:00:24.268 --> 00:00:29.015
+For high severity, or any severity, the gap is at most one percentage point.
+
+00:00:29.120 --> 00:00:32.054
+Exposure measures reach, not vulnerability.
+
+00:00:32.810 --> 00:00:38.006
+70.5% of image and vulnerability pairs show up in just one of the three scanners,
+
+00:00:38.006 --> 00:00:40.547
+and only 11.1% in all three.
+
+00:00:41.304 --> 00:00:45.279
+TruffleHog flags secrets in 82.4% of images.
+
+00:00:45.384 --> 00:00:51.272
+But when we checked 1,100 detections by hand, 99.5% were false positives.
+
+00:00:52.030 --> 00:00:55.405
+In practice, popularity is not a sign of security.
+
+00:00:55.509 --> 00:00:58.156
+Update your bases, use several scanners,
+
+00:00:58.156 --> 00:01:00.662
+and provide credentials only at deploy time.

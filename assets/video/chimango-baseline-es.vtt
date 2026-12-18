@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:02.509
+Una medición de seguridad en una muestra
+
+00:00:02.509 --> 00:00:04.851
+aleatoria uniforme de imágenes de Docker Hub.
+
+00:00:06.630 --> 00:00:10.666
+Una imagen elegida al azar es tan vulnerable como las de mayor exposición,
+
+00:00:10.681 --> 00:00:16.820
+94,4% con una vulnerabilidad crítica contra 93,4%.
+
+00:00:18.052 --> 00:00:22.857
+Cada uno de los 12,7 millones de repositorios tuvo la misma probabilidad.
+
+00:00:23.435 --> 00:00:28.420
+Fueron 2.879 imágenes, analizadas con seis escáneres.
+
+00:00:29.666 --> 00:00:32.356
+En vulnerabilidad alta o en cualquier severidad,
+
+00:00:32.406 --> 00:00:35.409
+la diferencia es de un punto porcentual como máximo.
+
+00:00:35.986 --> 00:00:39.132
+La exposición mide alcance, no vulnerabilidad.
+
+00:00:40.368 --> 00:00:46.520
+El 70,5% de los pares imagen y vulnerabilidad aparece en uno solo de los tres escáneres,
+
+00:00:46.534 --> 00:00:49.296
+y solo el 11,1% en los tres.
+
+00:00:50.542 --> 00:00:55.468
+TruffleHog señala secretos en el 82,4% de las imágenes.
+
+00:00:56.045 --> 00:01:02.653
+Pero, al revisar 1.100 detecciones a mano, el 99,5% eran falsos positivos.
+
+00:01:03.884 --> 00:01:07.295
+En la práctica, la popularidad no indica seguridad.
+
+00:01:07.873 --> 00:01:10.517
+Actualiza las bases, usa varios escáneres y
+
+00:01:10.517 --> 00:01:12.943
+entrega las credenciales solo en el deploy.
